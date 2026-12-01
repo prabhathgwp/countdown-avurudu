@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Festive Sri Lankan Sinhala and Tamil New Year (Avurudu / Puthandu) countdown with brass oil lamp, kolam patterns, and sunrise gold." />
+  <title>Sinhala &amp; Tamil New Year Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@600;800&family=Cinzel:wght@600;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sunrise Rays, Kolam Motif & Sweet Motifs -->
+  <div class="avurudu-scene" aria-hidden="true">
+    <div class="sunrise-rays"></div>
+    <!-- Traditional Kolam Geometric Pattern -->
+    <svg class="kolam-backdrop" viewBox="0 0 420 420">
+      <g fill="none" stroke="rgba(255, 224, 130, 0.2)" stroke-width="1.5">
+        <circle cx="210" cy="210" r="192" stroke-dasharray="3 8" />
+        <path d="M210,24 Q280,140 396,210 Q280,280 210,396 Q140,280 24,210 Q140,140 210,24 Z" />
+        <path d="M210,24 Q280,140 396,210 Q280,280 210,396 Q140,280 24,210 Q140,140 210,24 Z" transform="rotate(45 210 210)" />
+        <circle cx="210" cy="210" r="105" />
+      </g>
+      <!-- Kolam Accent Dots -->
+      <g fill="rgba(255, 232, 158, 0.34)">
+        <circle cx="210" cy="58" r="4" /><circle cx="362" cy="210" r="4" />
+        <circle cx="210" cy="362" r="4" /><circle cx="58" cy="210" r="4" />
+        <circle cx="102" cy="102" r="4" /><circle cx="318" cy="102" r="4" />
+        <circle cx="318" cy="318" r="4" /><circle cx="102" cy="318" r="4" />
+      </g>
+    </svg>
+
+    <!-- Traditional Kokis (Crisp Rosette Sweet) Corner Accents -->
+    <svg class="kokis-motif left" viewBox="0 0 120 120">
+      <g fill="none" stroke="#f7c852" stroke-width="3" opacity="0.34">
+        <circle cx="60" cy="60" r="44" />
+        <circle cx="60" cy="60" r="22" />
+        <line x1="60" y1="16" x2="60" y2="104" /><line x1="16" y1="60" x2="104" y2="60" />
+        <line x1="29" y1="29" x2="91" y2="91" /><line x1="91" y1="29" x2="29" y2="91" />
+      </g>
+    </svg>
+    <svg class="kokis-motif right" viewBox="0 0 120 120">
+      <g fill="none" stroke="#f7c852" stroke-width="3" opacity="0.34">
+        <circle cx="60" cy="60" r="44" />
+        <circle cx="60" cy="60" r="22" />
+        <line x1="60" y1="16" x2="60" y2="104" /><line x1="16" y1="60" x2="104" y2="60" />
+        <line x1="29" y1="29" x2="91" y2="91" /><line x1="91" y1="29" x2="29" y2="91" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Minimal Controls -->
+  <div class="controls" role="toolbar" aria-label="Countdown controls">
+    <button id="sound-btn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle Avurudu festive chime" title="Sound: Off">
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+    </button>
+    <button id="share-btn" class="ctrl-btn" type="button" aria-label="Copy link" title="Copy Link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+    </button>
+    <button id="fullscreen-btn" class="ctrl-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+      <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+      <svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20" />
+        <polyline points="20 10 14 10 14 4" />
+        <line x1="14" y1="10" x2="21" y2="3" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="final-pulse" class="final-pulse" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+    <!-- Traditional Sri Lankan Brass Oil Lamp (Pahana) -->
+    <div class="pahana-emblem" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <!-- Flames -->
+        <path class="lamp-flame" d="M32,48 C27,36 32,26 36,36 C38,42 36,48 32,48 Z" fill="#ffe680" />
+        <path class="lamp-flame" d="M88,48 C83,36 88,26 92,36 C94,42 92,48 88,48 Z" fill="#ffe680" />
+        <path class="lamp-flame" d="M60,34 C54,20 60,10 66,22 C68,28 65,34 60,34 Z" fill="#fff4bd" />
+        <!-- Brass Rooster Finial + Bowl + Pedestal -->
+        <circle cx="60" cy="40" r="6" fill="#f7c852" />
+        <path d="M24,52 Q60,72 96,52 L84,66 Q60,76 36,66 Z" fill="#e5a92e" stroke="#ffe28c" stroke-width="1.5" />
+        <rect x="55" y="68" width="10" height="32" rx="3" fill="#d99a24" />
+        <path d="M36,104 Q60,92 84,104 L88,110 L32,110 Z" fill="#f7c852" />
+      </svg>
+    </div>
+
+    <header class="hero-header">
+      <p class="eyebrow" id="target-date-label">Aluth Avurudu · Puthandu</p>
+      <h1 class="title">Sinhala &amp; Tamil<br />New Year</h1>
+      <div id="milestone-badge" class="milestone-badge" hidden></div>
+    </header>
+
+    <section class="countdown" id="countdown" aria-live="polite" aria-atomic="true" aria-label="Time remaining until Sinhala and Tamil New Year">
+      <div class="avurudu-card" data-unit="days">
+        <div class="digits" id="days-digits"></div>
+        <span class="unit-label">Days</span>
+      </div>
+      <div class="avurudu-card" data-unit="hours">
+        <div class="digits" id="hours-digits"></div>
+        <span class="unit-label">Hours</span>
+      </div>
+      <div class="avurudu-card" data-unit="minutes">
+        <div class="digits" id="minutes-digits"></div>
+        <span class="unit-label">Minutes</span>
+      </div>
+      <div class="avurudu-card" data-unit="seconds">
+        <div class="digits" id="seconds-digits"></div>
+        <span class="unit-label">Seconds</span>
+      </div>
+    </section>
+
+    <div class="progress-wrap" aria-label="Progress toward Sinhala and Tamil New Year">
+      <div class="progress-meta">
+        <span id="progress-label">Awaiting the auspicious sunrise</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <p class="fact-line" id="fact-text" aria-live="polite"></p>
+  </main>
+
+  <section class="celebration" id="celebration" aria-live="assertive" hidden>
+    <div class="celebration-card">
+      <p class="celebration-greeting">Subha Aluth Avuruddak Wewa! · Iniya Puthandu Nalvazhthukkal!</p>
+      <h2 class="celebration-title">Happy New Year!</h2>
+      <p class="celebration-sub">May the boiling of milk and the glow of the oil lamp bring harmony, health, and sweet prosperity.</p>
+      <p class="celebration-hint">Tap anywhere for sunrise gold & floral bursts</p>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
